@@ -19,8 +19,58 @@ reply intent, lead scoring, a do-not-contact list that is always checked, and a 
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Outflow hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Outflow demo: overview, the sequence canvas, inbox, contacts and scoring" width="88%"></a>
+  <br><sub>Screen recording (21 s). Click for the full-quality MP4. Opens the overview, the sequence canvas, the inbox of classified replies, contacts and the scoring rules.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Outflow animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-overview.png"><img src="docs/assets/01-overview.png" alt="Overview"></a><br><b>Overview</b><br><sub>Sent, opened, clicked and replied, with replies grouped by meaning.</sub></td><td width="50%"><a href="docs/assets/02-sequence-canvas.png"><img src="docs/assets/02-sequence-canvas.png" alt="Sequence canvas"></a><br><b>Sequence canvas</b><br><sub>Draw the path: emails, waits, branches, tags and alerts.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-inbox.png"><img src="docs/assets/03-inbox.png" alt="Inbox"></a><br><b>Inbox</b><br><sub>Replies read from your mailboxes and labelled by intent.</sub></td><td width="50%"><a href="docs/assets/04-contacts.png"><img src="docs/assets/04-contacts.png" alt="Contacts"></a><br><b>Contacts</b><br><sub>Search, tag and filter by stage; import and export CSV.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-contact.png"><img src="docs/assets/05-contact.png" alt="Contact timeline"></a><br><b>Contact timeline</b><br><sub>Every email, open, click and score change for one person.</sub></td><td width="50%"><a href="docs/assets/06-scoring.png"><img src="docs/assets/06-scoring.png" alt="Lead scoring"></a><br><b>Lead scoring</b><br><sub>Rules that add points and move a contact to a later stage.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-settings.png"><img src="docs/assets/07-settings.png" alt="Settings"></a><br><b>Settings</b><br><sub>Footer, tracking, time zone and reply alerts.</sub></td><td></td></tr>
+</table>
+
+### How it works
+
+You draw a sequence, add contacts, and Outflow sends each step from your own mailbox at a sensible hour in each person's time zone, then reads replies and stops the sequence when someone answers, unsubscribes or bounces.
+
+```mermaid
+flowchart LR
+  A[Import or add contacts] --> B[Enroll in a sequence]
+  B --> C{Next step due?}
+  C -- email --> D[Send from your mailbox<br/>daily cap, hours, skip weekends]
+  C -- wait --> C
+  C -- branch --> E[If opened / clicked / split test]
+  D --> F[Tracking: open, click]
+  D --> G[IMAP reply reader]
+  G --> H[Classify reply<br/>interested, not now, wrong person...]
+  H --> I[Stop sequence + alert]
+  F --> J[Score rules + stage]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No mailbox is connected, so nothing was sent; the history shown comes from the repository's own demo seed (36 invented contacts and two weeks of activity).</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Outflow](#why-outflow)
 - [What you get](#what-you-get)
 - [How it fits together](#how-it-fits-together)
