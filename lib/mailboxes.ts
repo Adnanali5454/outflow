@@ -3,7 +3,7 @@
  * each with its SMTP login for sending and, optionally, IMAP for reading replies and bounces. Passwords are
  * encrypted at rest (lib/crypto.ts) and never sent back to the browser.
  */
-import nodemailer from "nodemailer"
+import nodemailer, { type Transporter } from "nodemailer"
 import { ImapFlow } from "imapflow"
 import { z } from "zod"
 
@@ -112,7 +112,7 @@ function password(sealed: string | null): string {
   return p
 }
 
-export function transportFor(m: MailboxRow): nodemailer.Transporter {
+export function transportFor(m: MailboxRow): Transporter {
   return nodemailer.createTransport({
     host: m.smtp_host, port: m.smtp_port, secure: m.smtp_port === 465,
     auth: { user: m.smtp_user, pass: password(m.smtp_pass_enc) },
